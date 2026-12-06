@@ -1,0 +1,15 @@
+# Descargas y datos locales
+/delta/
+/manifest.json
+*.zip
+*.sha256
+*.exe
+*.dll
+*.mpk
+*.scx
+*.dds
+*.ass
+*.otf
+*.ttf
+*.bin
+*.vcdiff

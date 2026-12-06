@@ -1,0 +1,28 @@
+CHAOS;CHILD en castellano para Steam en Windows
+
+1. Instala el parche Committee of Zero 2.2.0 para Steam y cierra el juego y su lanzador.
+   https://sonome.dareno.me/projects/chaoschild-steam.html
+2. Extrae todo el ZIP a una carpeta y abre Instalar.cmd.
+3. Confirma la carpeta de Steam. Puedes pulsar Examinar para señalar la carpeta que contiene Game.exe.
+4. Pulsa Instalar y, cuando termine, inicia CHAOS;CHILD desde Steam.
+
+Para actualizar, extrae el ZIP nuevo y ejecuta su Instalar.cmd. El instalador conserva
+el respaldo original en %LOCALAPPDATA%\Onitaku\CCSteamES\Instalador.
+
+Para volver a Committee of Zero 2.2.0, cierra el juego y abre Desinstalar.cmd desde el
+mismo usuario de Windows. La desinstalación restaura los 14 archivos gestionados y
+conserva las partidas guardadas. Si Windows deniega el acceso a la carpeta de Steam,
+ejecuta el lanzador como administrador con el mismo usuario.
+
+Esta traducción es un proyecto no oficial. CHAOS;CHILD y sus recursos pertenecen a sus
+titulares. El parche base y sus mejoras son obra de Committee of Zero.
+
+Proyecto de Onitaku (rubocopter), con asistencia de Codex en la traducción, las
+herramientas y el instalador.
+Código del instalador e incidencias: https://github.com/rubocopter/chaos-child-steam-es
+
+El paquete incluye Xdelta 3.1.1, Copyright (C) Joshua MacDonald, bajo Apache 2.0.
+La licencia está en installer/LICENSE.xdelta3.txt. Código fuente: https://github.com/jmacd/xdelta
+Los glifos españoles añadidos se generaron a partir de Noto Sans CJK JP,
+Copyright 2014-2021 Adobe, bajo SIL OFL 1.1.
+La licencia está en installer/OFL.NotoSansCJK.txt.
