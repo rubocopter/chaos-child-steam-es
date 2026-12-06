@@ -1,6 +1,6 @@
 # CHAOS;CHILD en castellano
 
-**Traducción no oficial para la versión de Steam en Windows.** La versión `v1.0.0` incluye guiones, elementos de la interfaz, gráficos y subtítulos de determinados vídeos. La traducción se instala sobre Committee of Zero 2.2.0 y conserva sus mejoras.
+**Traducción no oficial para la versión de Steam en Windows.** Requiere una copia legítima del juego. La versión `v1.0.0` incluye guiones, elementos de la interfaz, gráficos y subtítulos de determinados vídeos. La traducción se instala sobre Committee of Zero 2.2.0 y conserva sus mejoras.
 
 ## Descargar e instalar
 
@@ -21,6 +21,6 @@ El instalador comprueba los archivos de CoZ mediante SHA-256. Si informa de una 
 
 El código fuente del instalador y sus pruebas están en `installer/` y `tests/`. El generador del paquete y los datos de trabajo permanecen en el proyecto privado. El ZIP de GitHub Releases contiene las diferencias VCDIFF que se aplican sobre la instalación local de CoZ.
 
-Proyecto de **Onitaku (rubocopter)**, con asistencia de Codex en la traducción, las herramientas y el instalador. Gracias a **Committee of Zero** por el parche base y sus mejoras. El instalador usa Xdelta y los glifos españoles añadidos se generaron a partir de Noto Sans CJK JP. Consulta [derechos y reutilización](DERECHOS_Y_REUTILIZACION.md).
+Proyecto de **Onitaku (rubocopter)**, con asistencia de Codex en la traducción, las herramientas y el instalador. Gracias a **Committee of Zero** por el parche base y sus mejoras. El instalador usa Xdelta y los glifos españoles añadidos se generaron a partir de Noto Sans CJK JP. Consulta [derechos, créditos y reutilización](DERECHOS_Y_REUTILIZACION.md). Proyecto independiente, no afiliado ni respaldado por MAGES., Spike Chunsoft o Committee of Zero.
 
 Para ejecutar las pruebas del instalador, pasa la ruta de `installer/xdelta3.exe` del ZIP extraído a `tests/Test-Instalador.ps1` mediante `-Xdelta`. Las pruebas usan archivos sintéticos en una carpeta temporal.
