@@ -135,7 +135,60 @@ try {
         . (Join-Path $repo 'installer/Steam.ps1')
         [void]@(Get-SteamGames '970570')
     }
-    Write-Output 'OK: install, update, reinstallation, interruption recovery, restore and compatibility checks'
+
+    $steamRoot = Join-Path $root 'Steam'
+    $library = Join-Path $root 'Steam Library'
+    $gameInstall = Join-Path $library 'steamapps/common/CHAOS CHILD'
+    foreach ($directory in @((Join-Path $steamRoot 'steamapps'), (Join-Path $library 'steamapps'), $gameInstall)) {
+        [void][IO.Directory]::CreateDirectory($directory)
+    }
+    # Steam stores each Windows path separator as two backslashes in libraryfolders.vdf.
+    $escapedSteamRoot = $steamRoot.Replace('\', '\\')
+    $escapedLibrary = $library.Replace('\', '\\')
+    $vdf = @"
+"libraryfolders"
+{
+    "0"
+    {
+        "path" "$escapedSteamRoot"
+    }
+    "1"
+    {
+        "path" "$escapedLibrary"
+    }
+}
+"@
+    [IO.File]::WriteAllText((Join-Path $steamRoot 'steamapps/libraryfolders.vdf'), $vdf)
+    $appManifest = @"
+"AppState"
+{
+    "installdir" "CHAOS CHILD"
+}
+"@
+    [IO.File]::WriteAllText((Join-Path $library 'steamapps/appmanifest_970570.acf'), $appManifest)
+    [IO.File]::WriteAllText((Join-Path $gameInstall 'Game.exe'), '')
+    $global:mockSteamRoot = $steamRoot
+    try {
+        $foundGames = & {
+            function global:Get-ItemPropertyValue {
+                [CmdletBinding()]
+                param([string]$LiteralPath, [string]$Name)
+                if ($LiteralPath -eq 'HKCU:\Software\Valve\Steam' -and $Name -eq 'SteamPath') {
+                    return $global:mockSteamRoot
+                }
+                throw 'Missing Steam value'
+            }
+            . (Join-Path $repo 'installer/Steam.ps1')
+            @(Get-SteamGames '970570')
+        }
+    } finally {
+        Remove-Item Function:\global:Get-ItemPropertyValue -ErrorAction SilentlyContinue
+        Remove-Variable mockSteamRoot -Scope Global -ErrorAction SilentlyContinue
+    }
+    if ($foundGames -notcontains $gameInstall) {
+        throw "Steam secondary library was not detected: $foundGames"
+    }
+    Write-Output 'OK: install, update, reinstallation, interruption recovery, restore, compatibility and secondary Steam library checks'
 } finally {
     if ([IO.Directory]::Exists($root)) {
         $resolved = (Resolve-Path -LiteralPath $root).Path

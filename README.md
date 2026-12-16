@@ -1,11 +1,11 @@
 # CHAOS;CHILD en castellano
 
-**Traducción no oficial para la versión de Steam en Windows.** Requiere una copia legítima del juego. La versión `v1.0.0` incluye guiones, elementos de la interfaz, gráficos y subtítulos de determinados vídeos. La traducción se instala sobre Committee of Zero 2.2.0 y conserva sus mejoras.
+**Traducción no oficial para la versión de Steam en Windows.** Requiere una copia legítima del juego. La versión `v1.0.1` incluye guiones, elementos de la interfaz, gráficos y subtítulos de determinados vídeos. La traducción se instala sobre Committee of Zero 2.2.0 y conserva sus mejoras.
 
 ## Descargar e instalar
 
 1. Instala **Committee of Zero 2.2.0 para Steam** desde su [página oficial](https://sonome.dareno.me/projects/chaoschild-steam.html).
-2. Descarga `CHAOS-CHILD-ES-v1.0.0.zip` desde [la publicación `v1.0.0`](https://github.com/rubocopter/chaos-child-steam-es/releases/tag/v1.0.0) y extrae el ZIP completo.
+2. Descarga `CHAOS-CHILD-ES-v1.0.1-Windows.zip` desde [la publicación `v1.0.1`](https://github.com/rubocopter/chaos-child-steam-es/releases/tag/v1.0.1) y extrae el ZIP completo.
 3. Cierra el juego y su lanzador. Abre `Instalar.cmd`.
 4. Comprueba la carpeta detectada o pulsa **Examinar…** y selecciona la que contiene `Game.exe`.
 5. Pulsa **Instalar**. Cuando termine, inicia CHAOS;CHILD desde Steam.
